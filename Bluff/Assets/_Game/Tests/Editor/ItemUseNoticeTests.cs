@@ -102,7 +102,7 @@ public sealed class ItemUseNoticeTests
         Assert.That(canvasObject.transform.childCount, Is.EqualTo(1));
         Assert.That(((RectTransform)notice.transform).anchoredPosition, Is.EqualTo(position));
         Assert.That(((RectTransform)notice.transform).anchorMin, Is.EqualTo(anchor));
-        Assert.That(Text.text, Does.Contain("베팅 전에"));
+        Assert.That(Text.text, Is.EqualTo(prefab.GetMessage(ItemUseFailureReason.RefreshAfterBetting)));
         Assert.That(notice.gameObject.activeSelf, Is.True);
         Assert.That(Group.alpha, Is.EqualTo(1f));
         DOTween.ManualUpdate(3f, 3f);

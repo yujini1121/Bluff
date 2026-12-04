@@ -914,8 +914,13 @@ public sealed class PlayerItemPresentationTests
         Assert.That(game.Phase, Is.EqualTo(finalRound ? GamePhase.GameOver : GamePhase.RoundEnd));
         Button restart = (Button)Get(view, "restartButton");
         Assert.That(restart.gameObject.activeSelf, Is.False);
-        if (finalRound) Assert.That(((TMP_Text)Get(view, "resultTitleText")).text, Does.StartWith("MATCH RESULT\n\n"));
-        else Assert.That(((TMP_Text)Get(view, "resultDetailText")).text, Is.EqualTo("PLAYER FOLD"));
+        if (finalRound)
+        {
+            var title = (TMP_Text)Get(view, "resultTitleText");
+            title.ForceMeshUpdate(true);
+            Assert.That(title.GetParsedText(), Does.StartWith("최종 결과\n"));
+        }
+        else Assert.That(((TMP_Text)Get(view, "resultDetailText")).text, Is.EqualTo("플레이어가 폴드하였습니다."));
     }
 
     [TestCase(TurnOwner.Player)]

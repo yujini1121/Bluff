@@ -415,7 +415,7 @@ public sealed class VictoryCutsceneTests
     {
         EditorSceneManager.OpenScene(VictoryCutsceneSetupEditor.ScenePath);
         yield return new EnterPlayMode();
-        GameModeSelection.Select(GameMode.Endless);
+        GameModeSelection.Select(GameMode.RoundLimited);
         for (int path = 0; path < 3; path++)
         {
             yield return LoadReadyGame();

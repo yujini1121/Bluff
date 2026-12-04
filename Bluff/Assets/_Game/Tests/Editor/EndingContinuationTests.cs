@@ -301,6 +301,57 @@ public sealed class EndingContinuationTests
         yield return VerifyRestart(12, true);
     }
 
+    [UnityTest]
+    public IEnumerator Endless_DirectAndContinued_WinAndLoss_ShowEndingWithoutCutscenes()
+    {
+        EditorSceneManager.OpenScene("Assets/_Game/Scenes/Dev_Yujin.unity");
+        yield return new EnterPlayMode();
+        for (int path = 0; path < 4; path++)
+        {
+            bool continued = path >= 2;
+            bool playerBankrupt = path % 2 == 1;
+            GameModeSelection.Select(continued ? GameMode.RoundLimited : GameMode.Endless);
+            SceneManager.LoadScene("Dev_Yujin");
+            yield return null;
+            yield return Ready();
+            var controller = Find<GameplayController>();
+            var state = Read<GameState>(controller, "gameState");
+            var screen = Find<EndingScreenController>();
+            if (continued)
+            {
+                // A classic draw leaves both cutscenes unconsumed before continuing.
+                typeof(GameState).GetProperty("CurrentRound").SetValue(state, GameState.MaximumRoundCount);
+                state.TrySetPhase(GamePhase.Showdown);
+                state.TrySetPlayerCard(new Card(5)); state.TrySetDealerCard(new Card(5));
+                state.TrySetCommunityCards(new Card(5), new Card(5));
+                Assert.That(state.TrySettleShowdown(out var draw), Is.True);
+                Set(controller, "roundWinner", draw); Set(controller, "isShowdownResultVisible", true);
+                controller.OnViewEndingClicked();
+                Assert.That(screen.IsVisible, Is.True);
+                Read<Button>(screen, "continueButton").onClick.Invoke();
+                yield return Ready();
+            }
+            Assert.That(state.GameMode, Is.EqualTo(GameMode.Endless));
+            var bankrupt = playerBankrupt ? state.PlayerChips : state.DealerChips;
+            Assert.That(bankrupt.TrySpend(bankrupt.Count), Is.True);
+            state.TrySetPhase(GamePhase.Showdown);
+            state.TrySetPlayerCard(new Card(playerBankrupt ? 7 : 4));
+            state.TrySetDealerCard(new Card(playerBankrupt ? 4 : 7));
+            state.TrySetCommunityCards(new Card(4), new Card(4));
+            Assert.That(state.TrySettleShowdown(out var winner), Is.True);
+            Assert.That(state.Phase, Is.EqualTo(GamePhase.GameOver));
+            Assert.That(state.FinalWinner, Is.EqualTo(playerBankrupt ? GameWinner.Dealer : GameWinner.Player));
+            Set(controller, "roundWinner", winner); Set(controller, "isShowdownResultVisible", true);
+            controller.OnViewEndingClicked();
+            yield return null;
+            Assert.That(screen.IsVisible, Is.True);
+            Assert.That(Find<VictoryCutsceneController>().HasPlayed, Is.False);
+            Assert.That(Find<DefeatCutsceneController>().HasPlayed, Is.False);
+            Assert.That(Find<VictoryCutsceneController>().IsPlaying, Is.False);
+            Assert.That(Find<DefeatCutsceneController>().IsPlaying, Is.False);
+        }
+    }
+
     private static IEnumerator Ready()
     {
         float deadline = Time.realtimeSinceStartup + 30;

@@ -12,26 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893230d740ba47f7b76f913c70436638, type: 3}
   m_Name: ResultFlowText
   m_EditorClassIdentifier:
-  roundPlayerWin: PLAYER WIN
-  roundDealerWin: DEALER WIN
-  roundDraw: DRAW
-  matchComplete: MATCH COMPLETE
-  playerFold: PLAYER FOLD
-  dealerFold: DEALER FOLD
-  foldPenaltyFormat: "{0} \xB7 PENALTY -{1}"
-  carriedPotFormat: POT {0} CARRIED OVER
-  numberHand: NUMBER
-  doubleHand: DOUBLE
-  straightHand: STRAIGHT
-  tripleHand: TRIPLE
+  roundPlayerWin: "\uD50C\uB808\uC774\uC5B4 \uC2B9\uB9AC"
+  roundDealerWin: "\uB51C\uB7EC \uC2B9\uB9AC"
+  roundDraw: "\uBB34\uC2B9\uBD80"
+  matchComplete: "\uB9E4\uCE58 \uC885\uB8CC"
+  playerFold: "\uD50C\uB808\uC774\uC5B4 \uD3F4\uB4DC"
+  dealerFold: "\uB51C\uB7EC \uD3F4\uB4DC"
+  foldPenaltyFormat: "{0} \u00B7 \uD398\uB110\uD2F0 -{1}\uCE69"
+  carriedPotFormat: "\uCE69 \uC774\uC6D4 \u00B7 {0}\uCE69"
+  numberHand: "\uC22B\uC790"
+  doubleHand: "\uB354\uBE14"
+  straightHand: "\uC2A4\uD2B8\uB808\uC774\uD2B8"
+  tripleHand: "\uD2B8\uB9AC\uD50C"
   unknownHand: '-'
-  matchPlayerWin: PLAYER WINS
-  matchDealerWin: DEALER WINS
-  matchDraw: DRAW
-  finalTitleFormat: 'MATCH RESULT
-
-
-    {0}'
-  finalSummaryFormat: "FINAL CHIPSPLAYER {2} \xB7 DEALER {3}"
-  nextRoundLabel: NEXT ROUND
-  viewEndingLabel: NEXT ROUND
+  matchPlayerWin: "\uD50C\uB808\uC774\uC5B4 \uC2B9\uB9AC"
+  matchDealerWin: "\uB51C\uB7EC \uC2B9\uB9AC"
+  matchDraw: "\uBB34\uC2B9\uBD80"
+  finalTitleFormat: "<line-height=45><size=30>\uCD5C\uC885 \uACB0\uACFC</size>\n<size=36>{0}</size></line-height>"
+  finalSummaryFormat: "<voffset=-16><line-height=34><size=26>\uCD5C\uC885 \uBCF4\uC720 \uCE69</size>\n<size=25>\uD50C\uB808\uC774\uC5B4 {2} \u00B7 \uB51C\uB7EC {3}</size></line-height></voffset>"
+  nextRoundLabel: "\uB2E4\uC74C \uB77C\uC6B4\uB4DC"
+  viewEndingLabel: "\uB2E4\uC74C \uB77C\uC6B4\uB4DC"

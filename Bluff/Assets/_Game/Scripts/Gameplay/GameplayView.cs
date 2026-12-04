@@ -312,7 +312,9 @@ public sealed class GameplayView : MonoBehaviour
         else if (roundWinner == RoundWinner.Draw)
         {
             resultTitleText.text = resultText.roundDraw;
-            resultDetailText.text = string.Empty;
+            resultDetailText.text = gameState.Pot.Amount > 0
+                ? string.Format(resultText.carriedPotFormat, gameState.Pot.Amount)
+                : string.Empty;
         }
         else if (isShowdownResult)
         {

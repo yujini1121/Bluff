@@ -255,6 +255,14 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   canvasGroup: {fileID: 4691682540315213153}
   messageText: {fileID: 7446900820963911750}
+  notOwnedMessage: 플레이어가 보유한 아이템만 사용할 수 있습니다.
+  invalidItemMessage: 아이템 정보를 확인할 수 없습니다.
+  notBettingPhaseMessage: 아이템은 베팅 중에만 사용할 수 있습니다.
+  notYourTurnMessage: 아이템은 플레이어 턴에만 사용할 수 있습니다.
+  refreshAfterBettingMessage: "베팅이 이미 시작되어 사용할 수 없습니다.\n플레이어 또는 상대가 이미 베팅하였습니다."
+  noRaiseToDefyMessage: 이 아이템은 상대가 레이즈했을 때만 사용할 수 있습니다.
+  actionInProgressMessage: 잠시 후 다시 사용해 주십시오.
+  unavailableMessage: 지금은 이 아이템을 사용할 수 없습니다.
   fadeInDuration: 0.15
   holdDuration: 2.4
   fadeOutDuration: 0.45

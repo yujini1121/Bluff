@@ -1384,7 +1384,7 @@ public sealed class GameplayController : MonoBehaviour
         if ((victoryCutscene != null && victoryCutscene.IsPlaying) ||
             (defeatCutscene != null && defeatCutscene.IsPlaying)) return;
         bool started = false;
-        if (!finalCutsceneConsumed)
+        if (gameState.GameMode == GameMode.RoundLimited && !finalCutsceneConsumed)
         {
             finalCutsceneConsumed = true;
             try

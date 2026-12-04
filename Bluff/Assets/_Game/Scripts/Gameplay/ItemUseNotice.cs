@@ -8,6 +8,16 @@ public sealed class ItemUseNotice : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private TMP_Text messageText;
 
+    [Header("Messages")]
+    [SerializeField, TextArea] private string notOwnedMessage;
+    [SerializeField, TextArea] private string invalidItemMessage;
+    [SerializeField, TextArea] private string notBettingPhaseMessage;
+    [SerializeField, TextArea] private string notYourTurnMessage;
+    [SerializeField, TextArea] private string refreshAfterBettingMessage;
+    [SerializeField, TextArea] private string noRaiseToDefyMessage;
+    [SerializeField, TextArea] private string actionInProgressMessage;
+    [SerializeField, TextArea] private string unavailableMessage;
+
     [Header("Timing")]
     [SerializeField, Min(0f)] private float fadeInDuration = 0.15f;
     [SerializeField, Min(0f)] private float holdDuration = 2.4f;
@@ -77,26 +87,26 @@ public sealed class ItemUseNotice : MonoBehaviour
         if (canvasGroup != null) canvasGroup.alpha = 0f;
     }
 
-    public static string GetMessage(ItemUseFailureReason reason)
+    public string GetMessage(ItemUseFailureReason reason)
     {
         switch (reason)
         {
             case ItemUseFailureReason.NotOwned:
-                return "플레이어가 보유한 아이템만 사용할 수 있습니다.";
+                return notOwnedMessage;
             case ItemUseFailureReason.InvalidItem:
-                return "아이템 정보를 확인할 수 없습니다.";
+                return invalidItemMessage;
             case ItemUseFailureReason.NotBettingPhase:
-                return "아이템은 베팅 중에만 사용할 수 있습니다.";
+                return notBettingPhaseMessage;
             case ItemUseFailureReason.NotYourTurn:
-                return "아이템은 플레이어 턴에만 사용할 수 있습니다.";
+                return notYourTurnMessage;
             case ItemUseFailureReason.RefreshAfterBetting:
-                return "이 아이템은 베팅 전에만 사용할 수 있습니다.";
+                return refreshAfterBettingMessage;
             case ItemUseFailureReason.NoRaiseToDefy:
-                return "이 아이템은 상대가 레이즈했을 때만 사용할 수 있습니다.";
+                return noRaiseToDefyMessage;
             case ItemUseFailureReason.ActionInProgress:
-                return "잠시 후 다시 사용해 주십시오.";
+                return actionInProgressMessage;
             default:
-                return "지금은 이 아이템을 사용할 수 없습니다.";
+                return unavailableMessage;
         }
     }
 }

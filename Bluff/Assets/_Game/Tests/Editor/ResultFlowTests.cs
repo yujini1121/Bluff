@@ -24,7 +24,7 @@ public sealed class ResultFlowTests
     }
 
     [Test]
-    public void FinalResult_RestoresOriginalMatchWinnerAndChipSummary()
+    public void FinalResult_ShowsLocalizedMatchWinnerAndChipSummary()
     {
         EditorSceneManager.OpenScene("Assets/_Game/Scenes/Dev_Yujin.unity");
         Assert.That(Read<float>(Find<GameplayController>(), "resultRevealDelay"), Is.EqualTo(1.2f));
@@ -39,23 +39,28 @@ public sealed class ResultFlowTests
         Assert.That(state.FinalWinner, Is.EqualTo(GameWinner.Dealer));
         var view = Find<GameplayView>();
         view.RefreshResult(state, winner, HandRank.Triple, HandRank.Double, true, false, true);
-        Assert.That(Read<TMP_Text>(view, "resultTitleText").text, Is.EqualTo("MATCH RESULT\n\nDEALER WINS"));
-        Assert.That(Read<TMP_Text>(view, "resultDetailText").text, Is.EqualTo("FINAL CHIPSPLAYER 5 · DEALER 30"));
+        var title = Read<TMP_Text>(view, "resultTitleText");
+        title.ForceMeshUpdate(true);
+        Assert.That(title.GetParsedText(), Is.EqualTo("최종 결과\n딜러 승리"));
+        var detail = Read<TMP_Text>(view, "resultDetailText");
+        detail.ForceMeshUpdate(true);
+        Assert.That(detail.GetParsedText(), Is.EqualTo("최종 보유 칩\n플레이어 5 · 딜러 30"));
         Assert.That(Read<GameObject>(view, "finalResultContent").activeSelf, Is.False);
         Assert.That(Read<TMP_Text>(view, "resultTitleText").gameObject.activeSelf, Is.True);
         state.TrySetPhase(GamePhase.RoundEnd);
         view.RefreshResult(state, winner, HandRank.Triple, HandRank.Double, true, false, false);
-        Assert.That(Read<TMP_Text>(view, "resultTitleText").text, Is.EqualTo("PLAYER WIN"));
-        Assert.That(Read<TMP_Text>(view, "resultDetailText").text, Is.EqualTo("4  TRIPLE"));
+        Assert.That(Read<TMP_Text>(view, "resultTitleText").text, Is.EqualTo("플레이어 승리"));
+        Assert.That(Read<TMP_Text>(view, "resultDetailText").text, Is.EqualTo("4  트리플"));
     }
 
-    [TestCase(RoundWinner.Player, "PLAYER WIN")]
-    [TestCase(RoundWinner.Dealer, "DEALER WIN")]
-    [TestCase(RoundWinner.Draw, "DRAW")]
-    public void RoundResult_RestoresOriginalWinnerText(RoundWinner expected, string title)
+    [TestCase(RoundWinner.Player, "플레이어 승리")]
+    [TestCase(RoundWinner.Dealer, "딜러 승리")]
+    [TestCase(RoundWinner.Draw, "무승부")]
+    public void RoundResult_ShowsLocalizedWinnerText(RoundWinner expected, string title)
     {
         EditorSceneManager.OpenScene("Assets/_Game/Scenes/Dev_Yujin.unity");
         var state = new GameState(20, 20, Deck.CreateIndianHoldemDeck());
+        Assert.That(state.Pot.TryAdd(8), Is.True);
         state.TrySetPlayerCard(new Card(expected == RoundWinner.Dealer ? 7 : 4));
         state.TrySetDealerCard(new Card(expected == RoundWinner.Player ? 7 : 4));
         state.TrySetCommunityCards(new Card(4), new Card(4));
@@ -65,7 +70,8 @@ public sealed class ResultFlowTests
         var view = Find<GameplayView>();
         view.RefreshResult(state, winner, HandRank.Triple, HandRank.Triple, true, false, false);
         Assert.That(Read<TMP_Text>(view, "resultTitleText").text, Is.EqualTo(title));
-        if (winner == RoundWinner.Draw) Assert.That(Read<TMP_Text>(view, "resultDetailText").text, Is.Empty);
+        if (winner == RoundWinner.Draw)
+            Assert.That(Read<TMP_Text>(view, "resultDetailText").text, Is.EqualTo("칩 이월 · 8칩"));
     }
 
     [UnityTest]
